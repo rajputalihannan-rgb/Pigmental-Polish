@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pigmental Polish | Admin Login</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFF4E8;
+            padding: 20px;
+            color: #302638;
+        }
+
+        .login-box {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 38px;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(75,36,92,.13);
+        }
+
+        h1 {
+            color: #4B245C;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #756B79;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 17px 0 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #4B245C;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 24px;
+        }
+
+        button:hover { background: #653477; }
+
+        #message {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+            color: #c0392b;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #4B245C;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <h1>Pigmental Polish</h1>
+        <p class="subtitle">Administrator Login</p>
+
+        <form id="loginForm">
+            <label for="username">Admin Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter username"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Admin Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" id="loginBtn">Login to Dashboard</button>
+            <p id="message" role="alert"></p>
+        </form>
+
+        <a href="index.html" class="back">← Back to Website</a>
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:5000/api";
+
+        if (sessionStorage.getItem("pp_admin_token")) {
+            window.location.href = "admin.html";
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+            const message = document.getElementById("message");
+            const button = document.getElementById("loginBtn");
+
+            button.disabled = true;
+            button.textContent = "Logging in...";
+            message.textContent = "";
+
+            try {
+                const response = await fetch(API_URL + "/admin/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Login failed");
+                }
+
+                sessionStorage.setItem("pp_admin_token", data.token);
+                window.location.href = "admin.html";
+
+            } catch (error) {
+                message.textContent = error.message;
+                button.disabled = false;
+                button.textContent = "Login to Dashboard";
+            }
+        });
+    </script>
+
+</body>
+</html>

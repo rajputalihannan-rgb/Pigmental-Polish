@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,191 +14,53 @@
     --dark:#302638;
     --muted:#756B79;
 }
-
-* {
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-
-body {
-    font-family:Arial,sans-serif;
-    background:var(--cream);
-    color:var(--dark);
-}
-
+* {box-sizing:border-box;margin:0;padding:0;}
+body {font-family:Arial,sans-serif;background:var(--cream);color:var(--dark);}
 header {
-    background:var(--plum);
-    color:white;
-    padding:20px 5%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    flex-wrap:wrap;
+    background:var(--plum);color:white;padding:20px 5%;
+    display:flex;justify-content:space-between;align-items:center;
+    gap:15px;flex-wrap:wrap;
 }
-
 header h1 {font-size:23px;}
-
-.header-actions {
-    display:flex;
-    gap:18px;
-    align-items:center;
-}
-
-header a {
-    color:white;
-    text-decoration:none;
-    font-weight:bold;
-}
-
-.logout {
-    background:var(--pink);
-    color:white;
-    padding:10px 16px;
-}
-
-main {
-    max-width:1250px;
-    margin:30px auto;
-    padding:0 18px;
-}
-
+.header-actions {display:flex;gap:18px;align-items:center;}
+header a {color:white;text-decoration:none;font-weight:bold;}
+button {cursor:pointer;border:0;border-radius:7px;padding:11px 17px;font-weight:bold;}
+.logout {background:var(--pink);color:white;}
+main {max-width:1250px;margin:30px auto;padding:0 18px;}
 .welcome {margin-bottom:25px;}
-
-.welcome h2 {
-    color:var(--plum);
-    margin-bottom:8px;
-    font-size:27px;
-}
-
+.welcome h2 {color:var(--plum);margin-bottom:8px;font-size:27px;}
 .welcome p {color:var(--muted);}
-
 .connection {
-    background:white;
-    border-left:5px solid var(--pink);
-    padding:14px;
-    border-radius:8px;
-    margin-bottom:22px;
-    line-height:1.5;
+    background:white;border-left:5px solid var(--pink);
+    padding:14px;border-radius:8px;margin-bottom:22px;line-height:1.5;
 }
-
-.stats {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:17px;
-    margin-bottom:25px;
-}
-
+.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:25px;}
 .stat-card {
-    background:white;
-    padding:23px;
-    border-radius:13px;
-    box-shadow:0 5px 20px #4B245C12;
-    border-bottom:4px solid var(--pink);
+    background:white;padding:23px;border-radius:13px;
+    box-shadow:0 5px 20px #4B245C12;border-bottom:4px solid var(--pink);
 }
-
-.stat-card p {
-    color:var(--muted);
-    font-size:14px;
-    margin-bottom:12px;
-}
-
-.stat-card h2 {
-    color:var(--plum);
-    font-size:29px;
-}
-
+.stat-card p {color:var(--muted);font-size:14px;margin-bottom:12px;}
+.stat-card h2 {color:var(--plum);font-size:29px;}
 .panel {
-    background:white;
-    padding:22px;
-    border-radius:13px;
-    margin-bottom:25px;
-    box-shadow:0 5px 20px #4B245C12;
+    background:white;padding:22px;border-radius:13px;
+    margin-bottom:25px;box-shadow:0 5px 20px #4B245C12;
 }
-
-.panel h2 {
-    color:var(--plum);
-    margin-bottom:18px;
-}
-
+.panel h2 {color:var(--plum);margin-bottom:18px;}
 .table-wrap {overflow-x:auto;}
-
-table {
-    width:100%;
-    border-collapse:collapse;
-    min-width:750px;
-}
-
-th,td {
-    text-align:left;
-    padding:13px 10px;
-    border-bottom:1px solid #eee4ed;
-    font-size:14px;
-}
-
-th {
-    background:#FCE4EC;
-    color:var(--plum);
-}
-
-select,input {
-    padding:10px;
-    border:1px solid #d9cbdc;
-    border-radius:7px;
-    outline:none;
-}
-
-button {
-    cursor:pointer;
-    border:0;
-    border-radius:7px;
-    padding:11px 17px;
-    font-weight:bold;
-}
-
-.refresh {
-    background:var(--plum);
-    color:white;
-    margin-bottom:20px;
-}
-
-.search {
-    width:100%;
-    max-width:350px;
-    margin-bottom:15px;
-}
-
-.status {
-    display:inline-block;
-    padding:6px 10px;
-    border-radius:20px;
-    font-size:12px;
-    font-weight:bold;
-}
-
+table {width:100%;border-collapse:collapse;min-width:750px;}
+th,td {text-align:left;padding:13px 10px;border-bottom:1px solid #eee4ed;font-size:14px;}
+th {background:#FCE4EC;color:var(--plum);}
+select,input {padding:10px;border:1px solid #d9cbdc;border-radius:7px;outline:none;}
+.refresh {background:var(--plum);color:white;margin-bottom:20px;}
+.search {width:100%;max-width:350px;margin-bottom:15px;}
+.status {display:inline-block;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;}
 .pending {background:#fff0d5;color:#9b6500;}
 .processing {background:#e7e3ff;color:#5941a5;}
-.shipped {background:#e1edff;color:#285d9c;}
-.delivered {background:#dff5e5;color:#23753c;}
+.completed {background:#dff5e5;color:#23753c;}
 .cancelled {background:#ffe1e1;color:#b52e2e;}
-
-.message {
-    margin:12px 0;
-    color:var(--muted);
-    line-height:1.5;
-}
-
-.empty {
-    text-align:center;
-    padding:22px;
-    color:var(--muted);
-}
-
-@media(max-width:750px) {
-    .stats {grid-template-columns:repeat(2,1fr);}
-}
-
+.message {margin:12px 0;color:var(--muted);line-height:1.5;}
+.empty {text-align:center;padding:22px;color:var(--muted);}
+@media(max-width:750px) {.stats {grid-template-columns:repeat(2,1fr);}}
 @media(max-width:480px) {
     .stats {grid-template-columns:1fr;}
     .panel {padding:14px;}
@@ -211,7 +73,6 @@ button {
 
 <header>
     <h1>Pigmental Polish Admin</h1>
-
     <div class="header-actions">
         <a href="index.html">← Back to Website</a>
         <button class="logout" onclick="logout()">Logout</button>
@@ -219,67 +80,27 @@ button {
 </header>
 
 <main>
-
     <section class="welcome">
         <h2>Admin Dashboard</h2>
         <p>Manage your customers, orders and sales.</p>
     </section>
 
-    <div class="connection" id="connection">
-        Connecting to backend...
-    </div>
+    <div class="connection" id="connection">Connecting to backend...</div>
 
-    <button class="refresh" onclick="loadDashboard()">
-        ↻ Refresh Dashboard
-    </button>
+    <button class="refresh" onclick="loadDashboard()">↻ Refresh Dashboard</button>
 
     <section class="stats">
-
-        <div class="stat-card">
-            <p>Total Orders</p>
-            <h2 id="totalOrders">0</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Pending Orders</p>
-            <h2 id="pendingOrders">0</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Processing Orders</p>
-            <h2 id="processingOrders">0</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Shipped Orders</p>
-            <h2 id="shippedOrders">0</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Delivered Orders</p>
-            <h2 id="deliveredOrders">0</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Cancelled Orders</p>
-            <h2 id="cancelledOrders">0</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Total Customers</p>
-            <h2 id="totalCustomers">0</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Total Revenue</p>
-            <h2 id="totalRevenue">Rs. 0</h2>
-        </div>
-
+        <div class="stat-card"><p>Total Orders</p><h2 id="totalOrders">0</h2></div>
+        <div class="stat-card"><p>Pending Orders</p><h2 id="pendingOrders">0</h2></div>
+        <div class="stat-card"><p>Processing Orders</p><h2 id="processingOrders">0</h2></div>
+        <div class="stat-card"><p>Completed Orders</p><h2 id="completedOrders">0</h2></div>
+        <div class="stat-card"><p>Cancelled Orders</p><h2 id="cancelledOrders">0</h2></div>
+        <div class="stat-card"><p>Total Customers</p><h2 id="totalCustomers">0</h2></div>
+        <div class="stat-card"><p>Total Revenue</p><h2 id="totalRevenue">Rs. 0</h2></div>
     </section>
 
     <section class="panel">
         <h2>Customer Details</h2>
-
         <div class="table-wrap">
             <table>
                 <thead>
@@ -290,11 +111,8 @@ button {
                         <th>Address</th>
                     </tr>
                 </thead>
-
                 <tbody id="customerTable">
-                    <tr>
-                        <td colspan="4" class="empty">Loading customers...</td>
-                    </tr>
+                    <tr><td colspan="4" class="empty">Loading customers...</td></tr>
                 </tbody>
             </table>
         </div>
@@ -302,17 +120,10 @@ button {
 
     <section class="panel">
         <h2>Manage Orders</h2>
-
-        <input
-            class="search"
-            id="searchOrder"
-            type="text"
-            placeholder="Search order ID or customer..."
-            oninput="renderOrders()"
-        >
-
+        <input class="search" id="searchOrder" type="text"
+               placeholder="Search order ID or customer..."
+               oninput="renderOrders()">
         <p class="message" id="orderMessage"></p>
-
         <div class="table-wrap">
             <table>
                 <thead>
@@ -326,21 +137,16 @@ button {
                         <th>Status</th>
                     </tr>
                 </thead>
-
                 <tbody id="orderTable">
-                    <tr>
-                        <td colspan="7" class="empty">Loading orders...</td>
-                    </tr>
+                    <tr><td colspan="7" class="empty">Loading orders...</td></tr>
                 </tbody>
             </table>
         </div>
     </section>
-
 </main>
 
 <script>
 const API_URL = "http://127.0.0.1:5000/api";
-
 let allOrders = [];
 
 function getToken() {
@@ -355,7 +161,7 @@ function logout() {
 function authHeaders() {
     return {
         "Content-Type": "application/json",
-        "Authorization": "Bearer " + getToken()
+        "x-admin-key": "local-demo-change-this-key"
     };
 }
 
@@ -364,28 +170,16 @@ function money(value) {
 }
 
 function safe(value) {
-    return String(value ?? "").replace(/[&<>"']/g, function(char) {
-        return {
-            "&":"&amp;",
-            "<":"&lt;",
-            ">":"&gt;",
-            '"':"&quot;",
-            "'":"&#039;"
-        }[char];
-    });
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    })[char]);
 }
 
-function getStatus(status) {
-    if (status === "Completed") return "Delivered";
+function normalizeStatus(status) {
     return status || "Pending";
 }
 
-function statusClass(status) {
-    return getStatus(status).toLowerCase();
-}
-
 async function apiRequest(url, options = {}) {
-
     const response = await fetch(API_URL + url, {
         ...options,
         headers: {
@@ -394,127 +188,92 @@ async function apiRequest(url, options = {}) {
         }
     });
 
-    if (response.status === 401 || response.status === 403) {
-        logout();
-        throw new Error("Session expired. Please login again.");
+    const text = await response.text();
+    let data;
+
+    try {
+        data = JSON.parse(text);
+    } catch {
+        throw new Error("Backend ne JSON ke bajaye HTML bheja. API route check karein.");
     }
 
-    const data = await response.json();
-
     if (!response.ok) {
-        throw new Error(data.message || "Request failed: HTTP " + response.status);
+        throw new Error(data.message || "HTTP Error " + response.status);
     }
 
     return data;
 }
 
 async function loadDashboard() {
-
     const connection = document.getElementById("connection");
-
-    if (!getToken()) {
-        window.location.href = "admin-login.html";
-        return;
-    }
-
     connection.textContent = "Loading dashboard...";
 
     try {
-
-        const result = await apiRequest("/admin/orders");
+        const result = await apiRequest("/orders");
 
         allOrders = Array.isArray(result)
             ? result
             : (Array.isArray(result.orders) ? result.orders : []);
 
-        connection.textContent =
-            "Connected successfully. Dashboard data loaded.";
-
+        connection.textContent = "Connected successfully. Dashboard data loaded.";
         connection.style.borderLeftColor = "#23864b";
 
         renderDashboard();
-
     } catch(error) {
-
         connection.textContent = error.message;
         connection.style.borderLeftColor = "#d33";
-
+        document.getElementById("orderTable").innerHTML =
+            '<tr><td colspan="7" class="empty">' + safe(error.message) + '</td></tr>';
     }
 }
 
 function renderDashboard() {
+    const count = status =>
+        allOrders.filter(order => normalizeStatus(order.status) === status).length;
 
-    const count = status => allOrders.filter(order =>
-        getStatus(order.status) === status
-    ).length;
-
-    document.getElementById("totalOrders").textContent =
-        allOrders.length;
-
-    document.getElementById("pendingOrders").textContent =
-        count("Pending");
-
-    document.getElementById("processingOrders").textContent =
-        count("Processing");
-
-    document.getElementById("shippedOrders").textContent =
-        count("Shipped");
-
-    document.getElementById("deliveredOrders").textContent =
-        count("Delivered");
-
-    document.getElementById("cancelledOrders").textContent =
-        count("Cancelled");
+    document.getElementById("totalOrders").textContent = allOrders.length;
+    document.getElementById("pendingOrders").textContent = count("Pending");
+    document.getElementById("processingOrders").textContent = count("Processing");
+    document.getElementById("completedOrders").textContent = count("Completed");
+    document.getElementById("cancelledOrders").textContent = count("Cancelled");
 
     const customers = new Map();
 
     allOrders.forEach(order => {
-        if (order.email) {
-            customers.set(order.email, order);
-        }
+        if (order.email) customers.set(order.email, order);
     });
 
-    document.getElementById("totalCustomers").textContent =
-        customers.size;
+    document.getElementById("totalCustomers").textContent = customers.size;
 
     const revenue = allOrders
-        .filter(order => getStatus(order.status) !== "Cancelled")
+        .filter(order => normalizeStatus(order.status) !== "Cancelled")
         .reduce((sum, order) => sum + Number(order.total || 0), 0);
 
-    document.getElementById("totalRevenue").textContent =
-        money(revenue);
+    document.getElementById("totalRevenue").textContent = money(revenue);
 
     const customerTable = document.getElementById("customerTable");
 
-    if (!customers.size) {
-        customerTable.innerHTML =
-            '<tr><td colspan="4" class="empty">No customers yet.</td></tr>';
-    } else {
-        customerTable.innerHTML =
-            Array.from(customers.values()).map(order => `
-                <tr>
-                    <td>${safe(order.customerName)}</td>
-                    <td>${safe(order.email)}</td>
-                    <td>${safe(order.phone)}</td>
-                    <td>${safe(order.address)}</td>
-                </tr>
-            `).join("");
-    }
+    customerTable.innerHTML = customers.size
+        ? Array.from(customers.values()).map(order => `
+            <tr>
+                <td>${safe(order.customerName || order.name)}</td>
+                <td>${safe(order.email)}</td>
+                <td>${safe(order.phone)}</td>
+                <td>${safe(order.address)}</td>
+            </tr>
+        `).join("")
+        : '<tr><td colspan="4" class="empty">No customers yet.</td></tr>';
 
     renderOrders();
 }
 
 function renderOrders() {
-
-    const search = document.getElementById("searchOrder")
-        .value.toLowerCase().trim();
+    const search = document.getElementById("searchOrder").value.toLowerCase().trim();
 
     const filtered = allOrders.filter(order => {
-
         const searchable = [
-            order.id,
-            order.customerName,
-            order.email
+            order.id, order.orderId, order.customerName,
+            order.name, order.email
         ].join(" ").toLowerCase();
 
         return searchable.includes(search);
@@ -529,39 +288,36 @@ function renderOrders() {
     }
 
     table.innerHTML = filtered.map(order => {
-
+        const id = order.id ?? order.orderId ?? "";
+        const currentStatus = normalizeStatus(order.status);
         const items = Array.isArray(order.items)
             ? order.items.map(item =>
-                safe(item.name) + " × " + Number(item.quantity || 1)
+                safe(item.name || item.title) + " × " + Number(item.quantity || 1)
               ).join(", ")
             : "No item details";
 
-        const currentStatus = getStatus(order.status);
-
-        const date = order.createdAt
-            ? new Date(order.createdAt).toLocaleDateString("en-PK")
+        const dateValue = order.createdAt || order.date;
+        const date = dateValue
+            ? new Date(dateValue).toLocaleDateString("en-PK")
             : "N/A";
 
         return `
             <tr>
-                <td>${safe(order.id)}</td>
-                <td>${safe(order.customerName)}</td>
+                <td>${safe(id)}</td>
+                <td>${safe(order.customerName || order.name)}</td>
                 <td>${safe(order.email)}</td>
                 <td>${items}</td>
                 <td>${money(order.total)}</td>
                 <td>${safe(date)}</td>
                 <td>
-                    <span class="status ${statusClass(currentStatus)}">
+                    <span class="status ${safe(currentStatus.toLowerCase())}">
                         ${safe(currentStatus)}
                     </span>
                     <br><br>
-
-                    <select data-order-id="${safe(order.id)}"
-                            class="statusSelect">
+                    <select data-order-id="${safe(id)}" class="statusSelect">
                         <option value="Pending" ${currentStatus === "Pending" ? "selected" : ""}>Pending</option>
                         <option value="Processing" ${currentStatus === "Processing" ? "selected" : ""}>Processing</option>
-                        <option value="Shipped" ${currentStatus === "Shipped" ? "selected" : ""}>Shipped</option>
-                        <option value="Delivered" ${currentStatus === "Delivered" ? "selected" : ""}>Delivered</option>
+                        <option value="Completed" ${currentStatus === "Completed" ? "selected" : ""}>Completed</option>
                         <option value="Cancelled" ${currentStatus === "Cancelled" ? "selected" : ""}>Cancelled</option>
                     </select>
                 </td>
@@ -570,47 +326,26 @@ function renderOrders() {
     }).join("");
 }
 
-document.getElementById("orderTable").addEventListener("change", function(e) {
-
-    if (e.target.classList.contains("statusSelect")) {
-
-        const id = e.target.dataset.orderId;
-        const newStatus = e.target.value;
-
-        updateStatus(id, newStatus);
+document.getElementById("orderTable").addEventListener("change", function(event) {
+    if (event.target.classList.contains("statusSelect")) {
+        updateStatus(event.target.dataset.orderId, event.target.value);
     }
 });
 
 async function updateStatus(id, newStatus) {
-
     const message = document.getElementById("orderMessage");
-
     message.textContent = "Updating order status...";
 
     try {
+        await apiRequest("/orders/" + encodeURIComponent(id), {
+            method: "PATCH",
+            body: JSON.stringify({status: newStatus})
+        });
 
-        const backendStatus =
-            newStatus === "Delivered" ? "Completed" : newStatus;
-
-        await apiRequest(
-            "/admin/orders/" + encodeURIComponent(id),
-            {
-                method: "PATCH",
-                body: JSON.stringify({
-                    status: backendStatus
-                })
-            }
-        );
-
-        message.textContent =
-            "Order " + id + " updated successfully.";
-
+        message.textContent = "Order " + id + " updated successfully.";
         await loadDashboard();
-
     } catch(error) {
-
         message.textContent = error.message;
-
     }
 }
 
@@ -619,4 +354,3 @@ loadDashboard();
 
 </body>
 </html>
-```
